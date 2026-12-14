@@ -26,7 +26,16 @@ namespace UE::StateTree::DescHelpers
 	{
 		return FText::FromString(Value.ToString());
 	}
+#endif	  // WITH_EDITOR
+}	 // namespace UE::StateTree::DescHelpers
 
+// Include after for GetText to be available to the engine description helpers,
+// and before the helpers below so they can resolve the engine's own GetText overloads.
+#include <StateTreeNodeDescriptionHelpers.h>
+
+namespace UE::StateTree::DescHelpers
+{
+#if WITH_EDITOR
 	/** @return description in the form of OperationText(Left, Right).
 	 * Expect TInstanceDataType to have a member Left and Right whose types have an overloaded
 	 * UE::StateTree::DescHelpers::GetText function.
@@ -56,6 +65,3 @@ namespace UE::StateTree::DescHelpers
 	}
 #endif	  // WITH_EDITOR
 }	 // namespace UE::StateTree::DescHelpers
-
-// Include after for GetText to be available to helpers
-#include <StateTreeNodeDescriptionHelpers.h>
